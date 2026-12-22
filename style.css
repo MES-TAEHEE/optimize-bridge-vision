@@ -18,6 +18,9 @@ button:hover:not(:disabled,.p){background:var(--steel)}button:disabled{opacity:.
 input,select{font:inherit;min-height:44px;padding:6px 12px;border:1px solid #8b95a1;border-radius:6px;background:#fff;color:var(--ink);width:100%}
 input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--blue);flex:none}input[type=range]{padding:0;accent-color:var(--blue)}
 .lead{font-size:18px;max-width:36em}.mute{color:var(--mute)}.small{font-size:14px;line-height:1.55}
+.top .btn,.lang{flex:none}
+.lang{color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+:lang(en) body{word-break:normal}
 /* 소개 페이지 */
 .hero{background:var(--blue);color:#fff}.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
 .hero .lead{margin:22px 0 28px}.hero .btn{border-color:#fff}.hero .btn.p{background:#fff;color:var(--blue)}.hero .btn:not(.p){background:none;color:#fff}
@@ -55,5 +58,5 @@ details summary{cursor:pointer;font-weight:600;min-height:36px}pre{white-space:p
 @media(max-width:1180px){.work{grid-template-columns:minmax(0,1fr) 340px}.pane.model{grid-column:1/-1;order:3;border-top:1px solid var(--line);padding-top:20px}.goods{grid-template-columns:repeat(12,1fr)}}
 @media(max-width:800px){.hero .in,.sec,.work,.below{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow li{border-bottom:1px solid var(--line)}.goods{grid-template-columns:repeat(6,1fr)}.set{grid-template-columns:repeat(4,1fr)}.site nav{display:none}.acts .p{margin-left:0}
 .stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:2px 0;width:auto!important}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
-@media(max-width:460px){.flow{grid-template-columns:1fr}.top .btn{padding:8px 12px}.brand{font-size:15px}}
+@media(max-width:460px){.flow{grid-template-columns:1fr}.top .in{gap:8px 14px}.top .btn{padding:8px 12px;white-space:nowrap}.brand{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

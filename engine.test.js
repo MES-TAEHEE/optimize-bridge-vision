@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as E from './engine.js'; import { render, defect, rng, VALIDATION, TYPES } from './sample.js';
+import * as E from './engine.js'; import { render, defect, rng, VALIDATION, TYPES, TYPES_EN } from './sample.js';
 const model = E.fit(Array.from({ length: 12 }, (_, i) => render(256, 100 + i)));
 const shot = (k, s, mm) => E.scan(model, render(256, 5000 + s, defect(k, rng(9000 + s), mm)));
 const reg = sc => E.regions(model, sc, 1.25, .5);
@@ -31,4 +31,13 @@ test('문장 해석', () => {
   assert.equal(p('볼트 누락은 허용하지 않음').rule.verdict, 'NG');
   assert.equal(p('모든 이상은 2mm 미만 허용').rule.op, 'lt');
   assert.ok(p('얼룩 5 이하 허용').error); assert.ok(p('얼룩 5mm 허용').error); assert.ok(p('찌그러짐 허용').error); assert.ok(p('얼룩 5mm 이하').error);
+});
+test('불량 아님은 허용으로 해석', () => assert.equal(E.parseRule('얼룩 3mm 이하는 불량 아님', TYPES).rule.verdict, 'OK'));
+test('English rules', () => {
+  const p = t => { const { rule: r, error } = E.parseRule(t, TYPES_EN, 'en'); return error ? 'error' : [r.type, r.op, r.mm, r.verdict].join(); };
+  for (const [t, want] of [['Allow stains up to 5mm', 'Stain,le,5,OK'], ['Scratches over 1 cm are a defect', 'Scratch,gt,10,NG'], ['Stain 5mm or less is OK', 'Stain,le,5,OK'],
+    ['Reject any scratch of at least 10 mm', 'Scratch,ge,10,NG'], ['Missing bolts are not allowed', 'Missing bolt,,,NG'], ["Don't allow skewed labels", 'Skewed label,,,NG'],
+    ['Stains no more than 4mm are acceptable', 'Stain,le,4,OK'], ['Any anomaly smaller than 2mm passes', '*,lt,2,OK'], ['Stains under 3mm are not a defect', 'Stain,lt,3,OK'], ['Allow all stains', 'Stain,,,OK'],
+    ['Scratches 10mm or longer fail', 'Scratch,ge,10,NG'], ['Allow stains up to 0.2 inches', 'Stain,le,5.08,OK'],
+    ['Allow stains up to 5', 'error'], ['Allow 5mm stains', 'error'], ['Allow dents', 'error'], ['Stains up to 5mm', 'error'], ['Allow stains 3mm to 5mm', 'error']]) assert.equal(p(t), want, t);
 });

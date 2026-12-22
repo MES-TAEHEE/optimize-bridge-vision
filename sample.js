@@ -1,6 +1,7 @@
 // 데모용 가상 제품(알루미늄 커버) 사진 생성기. 화면 한 변 = 128mm.
 export const VIEW_MM = 128;
 export const TYPES = ['긁힘', '얼룩', '볼트 누락', '라벨 틀어짐'];
+export const TYPES_EN = ['Scratch', 'Stain', 'Missing bolt', 'Skewed label'];
 export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const box = (x, y, cx, cy, w, h, r) => { const a = Math.abs(x - cx) - w + r, b = Math.abs(y - cy) - h + r; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r; };
 const hex = (x, y, r) => { x = Math.abs(x); y = Math.abs(y); return Math.max(x * .866 + y * .5, y) - r; };

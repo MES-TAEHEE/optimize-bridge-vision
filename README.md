@@ -1,9 +1,12 @@
 # 옵티마이즈 브릿지 비전검사
 
+한국어 | [English](README.en.md)
+
 카메라와 PC로 구축하는 로컬 AI 비전검사 솔루션의 제품 소개 사이트와 동작 데모입니다. 판정 기준은 현장 작업자가 사진과 문장으로 가르칩니다.
 
 - 제품 소개: https://mes-taehee.github.io/optimize-bridge-vision/
 - 데모: https://mes-taehee.github.io/optimize-bridge-vision/demo.html
+- 영어판: https://mes-taehee.github.io/optimize-bridge-vision/en.html, https://mes-taehee.github.io/optimize-bridge-vision/demo-en.html
 
 ## 데모에서 실제로 동작하는 것
 
@@ -31,7 +34,7 @@ npx http-server -p 8080
 |---|---|
 | `engine.js` | 학습, 이상 검출, 크기 측정, 판정, 규칙 해석, 검증 |
 | `sample.js` | 가상 제품 사진 생성 |
-| `demo.html`, `demo.js` | 데모 화면 |
-| `index.html` | 제품 소개 |
+| `demo.html`, `demo-en.html`, `demo.js` | 데모 화면 (한국어, 영어, 공용 코드) |
+| `index.html`, `en.html` | 제품 소개 (한국어, 영어) |
 
 © 2026 옵티마이즈 브릿지. All rights reserved.

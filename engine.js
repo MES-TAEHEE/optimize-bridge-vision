@@ -147,11 +147,12 @@ export function judge(regs, { cases, rules }) {
 }
 
 /** "얼룩 5mm 이하 허용" 같은 문장을 규칙으로 바꾼다. */
-export function parseRule(text, types) {
+export function parseRule(text, types, lang = 'ko') {
+  if (lang === 'en') return parseRuleEn(text, types);
   const s = text.trim(), flat = s.replace(/\s+/g, '');
   const type = types.find(t => flat.includes(t.replace(/\s+/g, ''))) ?? (/모든|전체|이상은|결함/.test(flat) ? '*' : null);
   if (!type) return { error: `유형을 찾지 못했습니다. ${types.join(', ')} 중 하나를 넣어 주세요.` };
-  const deny = /불량|불가|금지|안\s*됨|안돼|NG|허용하지|허용안/i.test(flat), allow = /허용|양품|통과|괜찮|OK/i.test(flat);
+  const deny = !/불량(이|은)?아[님니]/.test(flat) && /불량|불가|금지|안\s*됨|안돼|NG|허용하지|허용안/i.test(flat), allow = /불량(이|은)?아[님니]|허용|양품|통과|괜찮|OK/i.test(flat);
   if (!deny && !allow) return { error: "'허용' 또는 '불량' 중 어느 쪽인지 적어 주세요." };
   const m = flat.match(/(\d+(?:\.\d+)?)(mm|밀리|cm|센치|센티)?/i);
   let op = null, mm = null;
@@ -163,6 +164,31 @@ export function parseRule(text, types) {
     if (!op) return { error: '이하, 미만, 이상, 초과 중 하나를 적어 주세요.' };
   }
   return { rule: { type, op, mm, verdict: deny ? 'NG' : 'OK', text: s } };
+}
+
+/** "Allow stains up to 5mm" 같은 영어 문장을 규칙으로 바꾼다. */
+function parseRuleEn(text, types) {
+  const src = text.trim(), s = src.toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ');
+  const type = types.find(t => s.includes(t.toLowerCase())) ?? (/\b(all|any|every|anything|everything)\b/.test(s) ? '*' : null);
+  if (!type) return { error: `No known type found. Include one of: ${types.join(', ')}.` };
+  const notBad = /\b(not|isn't|aren't|never|don't|do not) (a |an |be )?(defects?|defective|fail\w*|reject\w*)/.test(s);
+  const deny = !notBad && /\b(defects?|defective|fail\w*|reject\w*|not (be )?(ok|okay|allow\w*|accept\w*|fine|pass\w*)|(don't|do not|never|no longer|can't|cannot) (allow|accept|pass)|disallow\w*|unacceptable|forbid\w*|ng)\b/.test(s);
+  const allow = notBad || /\b(allow\w*|accept\w*|ok|okay|pass\w*|fine)\b/.test(s);
+  if (!deny && !allow) return { error: "Say whether to 'allow' or 'reject' it." };
+  const all = [...s.matchAll(/(\d+(?:\.\d+)?)\s*(millimet(?:er|re)s?|mm|centimet(?:er|re)s?|cm|inch(?:es)?|in\b|")?/g)];
+  if (all.length > 1) return { error: 'Use one size per rule.' };
+  let op = null, mm = null;
+  if (all.length) {
+    const m = all[0]; if (!m[2]) return { error: 'Add a unit to the size: mm, cm or inches.' };
+    mm = +(+m[1] * (/^c/.test(m[2]) ? 10 : /^(i|")/.test(m[2]) ? 25.4 : 1)).toFixed(2);
+    const pre = s.slice(0, m.index).trim(), post = s.slice(m.index + m[0].length).trim();
+    if (/^(or|and) (less|smaller|under|below|shorter)\b/.test(post) || /(up to|at most|within|max(imum)?( of)?|<=|≤|(no|not) (more|larger|bigger|longer|greater) than|not (over|above|exceeding))$/.test(pre)) op = 'le';
+    else if (/^(or|and) (more|larger|bigger|over|above|longer|up)\b/.test(post) || /(at least|min(imum)?( of)?|>=|≥|(no|not) (less|smaller|shorter) than|not (under|below))$/.test(pre)) op = 'ge';
+    else if (/(under|below|(less|smaller|shorter) than|<)$/.test(pre)) op = 'lt';
+    else if (/(over|above|exceeding|(more|larger|bigger|longer|greater) than|>)$/.test(pre)) op = 'gt';
+    if (!op) return { error: "Say how the size applies, for example 'up to 5mm' or 'over 5mm'." };
+  }
+  return { rule: { type, op, mm, verdict: deny ? 'NG' : 'OK', text: src } };
 }
 
 /** 검증 사진 전체를 기준 묶음으로 다시 판정한다. set: [{scan,label}] */
