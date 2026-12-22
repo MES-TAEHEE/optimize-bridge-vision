@@ -4,9 +4,9 @@
 
 카메라와 PC로 구축하는 로컬 AI 비전검사 솔루션의 제품 소개 사이트와 동작 데모입니다. 판정 기준은 현장 작업자가 사진과 문장으로 가르칩니다.
 
-- 제품 소개: https://mes-taehee.github.io/optimize-bridge-vision/
-- 데모: https://mes-taehee.github.io/optimize-bridge-vision/demo.html
-- 영어판: https://mes-taehee.github.io/optimize-bridge-vision/en.html, https://mes-taehee.github.io/optimize-bridge-vision/demo-en.html
+- 제품 소개: https://vision.optiov.com/
+- 데모: https://vision.optiov.com/demo.html
+- 영어판: https://vision.optiov.com/en.html, https://vision.optiov.com/demo-en.html
 
 ## 데모에서 실제로 동작하는 것
 

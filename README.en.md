@@ -4,8 +4,8 @@
 
 Product site and working demo for a local AI vision inspection system built from cameras and a PC. Operators teach the pass/fail criteria with photos and sentences.
 
-- Product: https://mes-taehee.github.io/optimize-bridge-vision/en.html
-- Demo: https://mes-taehee.github.io/optimize-bridge-vision/demo-en.html
+- Product: https://vision.optiov.com/en.html
+- Demo: https://vision.optiov.com/demo-en.html
 
 ## What works in the demo
 
