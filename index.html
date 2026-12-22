@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>옵티마이즈 브릿지 비전검사</title><meta name="description" content="카메라와 PC로 구축하는 로컬 AI 비전검사. 양품 사진으로 시작하고, 판정 기준은 현장 작업자가 가르칩니다.">
+<meta property="og:title" content="옵티마이즈 브릿지 비전검사"><meta property="og:description" content="판정 기준을 현장 작업자가 가르치는 로컬 AI 비전검사"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg"></head><body class="site">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="4" fill="#1f3fb2"/><path d="M5 10V5h5M16 5h5v5M21 16v5h-5M10 21H5v-5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="#fff"/></svg> 옵티마이즈 브릿지 비전검사</a><nav><a href="#teach">가르치는 방법</a><a href="#how">판정 구조</a><a href="#setup">구성</a><a href="#start">도입 순서</a></nav><a class="btn p" href="demo.html">데모 열기</a></div></header>
+<main>
+<section class="hero band"><div class="in"><div><h1>검사 기준을 현장에서 직접 가르치는 비전검사</h1><p class="lead">카메라와 PC로 제품을 촬영하고, AI가 양품과 다른 곳을 찾습니다. 무엇이 불량인지는 검사 작업자가 사진과 말로 알려 줍니다. 검사 사진은 공장 안의 PC에서 처리합니다.</p><div class="row"><a class="btn p" href="demo.html">데모에서 직접 가르쳐 보기</a><a class="btn" href="#how">판정 구조 보기</a></div></div>
+<figure class="shot"><canvas id="hero" width="768" height="768" role="img" aria-label="알루미늄 커버의 긁힘과 얼룩을 검출한 화면"></canvas><figcaption id="cap">가상 제품 사진을 검사하고 있습니다.</figcaption></figure></div></section>
+<section class="band" id="teach"><div class="in sec"><div><h2>가르치는 방법은 세 가지입니다</h2><p class="mute" style="margin-top:14px">불량 사진을 수천 장 모으지 않아도 양품 사진부터 시작할 수 있습니다.</p></div><ul class="list">
+<li><h3>양품 사진을 등록합니다</h3><p>정상 제품의 모습과 허용되는 편차를 학습합니다. 이후 여기서 벗어난 부분을 위치와 함께 표시합니다.</p></li>
+<li><h3>걸린 부분에 이름을 붙입니다</h3><p>“이건 긁힘, 불량”처럼 한 번 알려 주면 비슷한 이상을 같은 유형으로 분류합니다. 배우지 않은 이상은 임의로 통과시키지 않고 보류합니다.</p></li>
+<li><h3>허용 범위를 문장으로 적습니다</h3><p>“얼룩 5mm 이하 허용”이라고 적으면 규칙이 됩니다. 크기는 언어 모델이 짐작하지 않고 화면의 픽셀로 측정합니다.</p></li></ul></div></section>
+<section class="band steel" id="how"><div class="in"><h2>판정은 비전 엔진이, 설명은 로컬 LLM이 맡습니다</h2><p class="lead" style="margin-top:14px">언어 모델만으로 판정하면 미세한 흠을 놓치거나 같은 제품에 다른 답을 낼 수 있습니다. 그래서 역할을 나눴습니다.</p>
+<ol class="flow"><li><h3>촬영</h3><p>고정된 카메라와 조명으로 같은 조건의 사진을 확보합니다.</p></li><li><h3>이상 검출</h3><p>학습한 양품과 비교해 다른 위치와 크기를 찾습니다.</p></li><li class="on"><h3>기준 적용</h3><p>작업자가 가르친 사례와 규칙으로 양품, 불량, 보류를 정합니다.</p></li><li><h3>LLM 소견</h3><p>보류된 사진을 로컬 비전 LLM이 설명합니다. 최종 결정은 사람이 합니다.</p></li></ol>
+<div class="sec" style="margin-top:48px"><h3 style="font-size:24px">잘못된 가르침은 적용 전에 걸러냅니다</h3><p>새 기준이 들어올 때마다 정답을 아는 검증 사진을 다시 판정합니다. 불량을 새로 통과시키거나 맞던 판정이 틀려지면 적용을 막고 해당 사진을 보여 줍니다.</p></div></div></section>
+<section class="band" id="setup"><div class="in"><h2>카메라, 조명, PC로 구성합니다</h2><table class="stack"><thead><tr><th>구성</th><th>권장 출발점</th><th>확인할 점</th></tr></thead><tbody>
+<tr><th>카메라</th><td data-l="권장">검사 위치마다 1대, 고정 초점</td><td data-l="확인">찾으려는 가장 작은 불량이 최소 3픽셀 이상으로 찍혀야 합니다.</td></tr>
+<tr><th>조명과 지그</th><td data-l="권장">확산 조명, 외부 빛 차단, 위치 고정</td><td data-l="확인">금속 긁힘은 낮은 각도의 조명이 필요할 수 있습니다.</td></tr>
+<tr><th>검사 PC</th><td data-l="권장">비전 LLM을 함께 쓰면 VRAM 16~24GB급 GPU</td><td data-l="확인">카메라 수와 개당 검사 시간에 맞춰 실측 후 정합니다.</td></tr>
+<tr><th>설비 연동</th><td data-l="권장">트리거 입력, PLC·MES 결과 전송</td><td data-l="확인">현장 프로토콜에 맞춰 도입 시 개발합니다.</td></tr></tbody></table></div></section>
+<section class="band steel" id="start"><div class="in sec"><div><h2>검사원 옆에서 시작합니다</h2><p class="mute" style="margin-top:14px">처음부터 사람을 대체하지 않습니다. 놓친 불량과 과검을 수치로 확인한 뒤 자동 판정 범위를 넓힙니다.</p></div><ol class="list">
+<li><h3>사진 검증</h3><p>제품 한 종의 양품과 불량 사진으로 검출 가능성을 확인합니다.</p></li><li><h3>한 대 설치</h3><p>카메라 한 대로 촬영 조건을 잡고 작업자가 기준을 가르칩니다.</p></li><li><h3>병행 검사</h3><p>사람의 검사와 나란히 돌려 미검률과 과검률을 측정합니다.</p></li><li><h3>확대 적용</h3><p>합의한 기준을 넘으면 카메라를 늘리고 설비와 연동합니다.</p></li></ol></div></section>
+<section class="band"><div class="in"><h2>데모와 상용 구축의 차이</h2><table class="stack"><thead><tr><th>항목</th><th>공개 데모</th><th>상용 구축</th></tr></thead><tbody>
+<tr><th>검출 엔진</th><td data-l="데모">브라우저에서 도는 통계 기반 이상 검출</td><td data-l="상용">현장 데이터로 검증한 딥러닝 이상 검출 적용 예정</td></tr>
+<tr><th>사진</th><td data-l="데모">가상 제품, 또는 내 카메라와 사진 파일</td><td data-l="상용">산업용 카메라 여러 대와 촬영 트리거</td></tr>
+<tr><th>로컬 LLM</th><td data-l="데모">사용자 PC의 Ollama에 연결(선택)</td><td data-l="상용">검사 PC에 설치, 외부 전송 없음</td></tr>
+<tr><th>이력과 권한</th><td data-l="데모">브라우저 안에서만 보관, CSV 저장</td><td data-l="상용">데이터베이스, 사용자 권한, MES 연동 예정</td></tr></tbody></table></div></section>
+<section class="end band"><div class="in"><h2>먼저 데모에서 기준을 가르쳐 보세요</h2><p class="lead" style="margin-top:12px">설치나 가입 없이 열립니다. 직접 촬영한 제품 사진으로도 시험할 수 있습니다.</p><div class="row"><a class="btn p" href="demo.html">데모 열기</a><a class="btn" href="https://github.com/MES-TAEHEE/optimize-bridge-vision/issues">GitHub에서 문의하기</a></div></div></section>
+</main><footer><div class="in">© 2026 옵티마이즈 브릿지. 화면의 제품과 불량 사진은 프로그램으로 만든 가상 이미지입니다.</div></footer>
+<script type="module">
+import {fit,scan,regions} from './engine.js';import {render} from './sample.js';
+const d={scratch:{x:88,y:29,L:21,c:.94,s:.34},stain:{x:27,y:62,r:3.6,p:1}},c=document.getElementById('hero'),x=c.getContext('2d');
+x.putImageData(new ImageData(render(768,4242,d),768,768),0,0);
+setTimeout(()=>{const m=fit(Array.from({length:10},(_,i)=>render(256,100+i))),r=regions(m,scan(m,render(256,4242,d)),1.25,.5);
+x.font='600 25px "IBM Plex Sans KR",sans-serif';x.lineWidth=5;for(const q of r){const X=q.x*3-14,Y=q.y*3-14,t='양품과 다름 · '+q.mm.toFixed(1)+'mm',w=x.measureText(t).width+20;x.strokeStyle=x.fillStyle='#cf2f16';x.strokeRect(X,Y,q.w*3+28,q.h*3+28);const L=Math.min(X-2,768-w),T=Y+q.h*3+28;x.fillRect(L,T,w,38);x.fillStyle='#fff';x.fillText(t,L+10,T+28)}
+document.getElementById('cap').textContent='양품 10장을 학습한 데모 엔진이 이 페이지에서 방금 찾은 이상 '+r.length+'곳입니다. 제품 사진은 가상 이미지입니다.'},50);
+</script></body></html>
