@@ -63,7 +63,7 @@ function drawMain() {
     x.drawImage(canvasOf(m, S), q.dx * k, q.dy * k, 768, 768);
   }
   s.cur.j.items.forEach((r, i) => {
-    const X = r.x * k - 12, Y = r.y * k - 12, w = r.w * k + 24, h = r.h * k + 24, col = { OK: '#14713f', NG: '#cf2f16', HOLD: '#8f5600' }[r.verdict];
+    const X = r.x * k - 12, Y = r.y * k - 12, w = r.w * k + 24, h = r.h * k + 24, col = { OK: '#14713f', NG: '#d41317', HOLD: '#8f5600' }[r.verdict];
     x.strokeStyle = '#fff'; x.lineWidth = i === sel ? 10 : 7; x.strokeRect(X, Y, w, h); x.strokeStyle = col; x.lineWidth = i === sel ? 6 : 3; x.strokeRect(X, Y, w, h);
     x.font = '600 24px "IBM Plex Sans KR",sans-serif'; const t = `${i + 1} ${r.type ?? T('모르는 이상', 'Unknown')}`, tw = x.measureText(t).width + 18, L = Math.max(0, Math.min(X - 3, 768 - tw)), top = Y > 40 ? Y - 37 : Math.min(730, Y + h);
     x.fillStyle = col; x.fillRect(L, top, tw, 36); x.fillStyle = '#fff'; x.fillText(t, L + 9, top + 26);
